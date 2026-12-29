@@ -43,7 +43,7 @@ func (worker *WorkerHttp) InitIO() {
 	worker.request.Header.SetMethod(method)
 	worker.request.SetRequestURI(url)
 	for headerName, headerConfig := range worker.configWorkload.HttpConfig.Headers {
-		worker.request.Header.Add(headerName, fmt.Sprintf("%v", worker.ParseField(headerConfig)))
+		worker.request.Header.Set(headerName, fmt.Sprintf("%v", worker.ParseField(headerConfig)))
 	}
 	worker.request.SetBodyString(body)
 }
